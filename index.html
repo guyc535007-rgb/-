@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>אסף – טיפול באמצעות בעלי חיים</title>
+  <meta name="description" content="טיפול באמצעות בעלי חיים עם אסף – טיפול רגשי, התפתחותי וחברתי בליווי חיות מאולפות.">
+  <style>
+    :root {
+      --green: #2f7d5b;
+      --green-dark: #1f5a41;
+      --sand: #fbf6ec;
+      --peach: #f6e3cf;
+      --text: #2b2b2b;
+      --muted: #6b6b6b;
+      --white: #ffffff;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, "Helvetica Neue", sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    h1, h2, h3 { line-height: 1.25; }
+
+    section { padding: 80px 0; }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    /* כפתורים */
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--green-dark);
+      border: 2px solid var(--green);
+    }
+    .btn-outline:hover { background: var(--green); color: var(--white); }
+
+    /* ניווט */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--green-dark); text-decoration: none; }
+    .logo span { color: var(--text); font-weight: 400; font-size: 1rem; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--sand) 0%, var(--peach) 100%);
+      padding: 100px 0;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      color: var(--green-dark);
+      margin-bottom: 20px;
+    }
+    .hero p.lead {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-visual {
+      background: var(--white);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .hero-visual .paw { font-size: 6rem; line-height: 1; }
+    .hero-visual p { color: var(--muted); margin-top: 16px; }
+
+    /* על הטיפול */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 26px;
+      text-align: center;
+    }
+    .card .icon { font-size: 2.4rem; margin-bottom: 12px; }
+    .card h3 { color: var(--green-dark); margin-bottom: 10px; font-size: 1.2rem; }
+    .card p { color: var(--muted); }
+
+    /* למי זה מתאים */
+    .audience { background: var(--sand); }
+    .audience-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      max-width: 820px;
+      margin: 0 auto;
+      list-style: none;
+    }
+    .audience-list li {
+      background: var(--white);
+      border-right: 5px solid var(--green);
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-weight: 500;
+    }
+
+    /* תהליך */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      counter-reset: step;
+    }
+    .step {
+      position: relative;
+      text-align: center;
+      padding: 28px 18px;
+    }
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .step h3 { color: var(--green-dark); margin-bottom: 8px; font-size: 1.1rem; }
+    .step p { color: var(--muted); font-size: 0.97rem; }
+
+    /* אודות */
+    .about-me {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: var(--white);
+    }
+    .about-me .section-title { color: var(--white); }
+    .about-me-inner {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .avatar {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      margin: 0 auto;
+      border: 4px solid rgba(255, 255, 255, 0.4);
+    }
+    .about-me p { font-size: 1.05rem; margin-bottom: 14px; opacity: 0.95; }
+
+    /* המלצות */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .quote {
+      background: var(--sand);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative;
+    }
+    .quote p { color: var(--text); margin-bottom: 14px; }
+    .quote strong { color: var(--green-dark); }
+
+    /* שאלות נפוצות */
+    .faq { max-width: 780px; margin: 0 auto; }
+    details {
+      background: var(--white);
+      border: 1px solid #e8e2d6;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--green-dark);
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; float: left; font-size: 1.3rem; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { margin-top: 12px; color: var(--muted); }
+
+    /* יצירת קשר */
+    .contact { background: var(--peach); }
+    .contact-box {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+    }
+    .contact-info h3 { color: var(--green-dark); margin-bottom: 16px; }
+    .contact-info p { margin-bottom: 10px; color: var(--text); }
+    .contact-info .label { color: var(--muted); font-size: 0.92rem; }
+    form { display: grid; gap: 14px; }
+    label { font-weight: 500; font-size: 0.95rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d9d2c3;
+      border-radius: 10px;
+      font: inherit;
+      background: var(--sand);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--green);
+      border-color: transparent;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .form-note { font-size: 0.85rem; color: var(--muted); }
+
+    footer {
+      background: var(--text);
+      color: #d8d8d8;
+      text-align: center;
+      padding: 28px 0;
+      font-size: 0.92rem;
+    }
+    footer a { color: #f2d7b7; text-decoration: none; }
+
+    /* רספונסיביות */
+    @media (max-width: 900px) {
+      .hero-inner, .about-me-inner, .contact-box { grid-template-columns: 1fr; }
+      .about-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .contact-box { padding: 28px; }
+    }
+    @media (max-width: 560px) {
+      section { padding: 60px 0; }
+      .steps, .audience-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="container nav">
+      <a href="#top" class="logo">אסף <span>| טיפול בעזרת בעלי חיים</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">על הטיפול</a></li>
+        <li><a href="#audience">למי זה מתאים</a></li>
+        <li><a href="#process">איך זה עובד</a></li>
+        <li><a href="#faq">שאלות נפוצות</a></li>
+        <li><a href="#contact">יצירת קשר</a></li>
+      </ul>
+      <a href="#contact" class="btn">לתיאום פגישה</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top" style="padding: 100px 0;">
+    <div class="container hero-inner">
+      <div>
+        <h1>טיפול שמתחיל ב<span style="color: var(--green);">אמון</span>, בחיוך ובחברה של חיה מאולפת</h1>
+        <p class="lead">
+          טיפול באמצעות בעלי חיים הוא דרך עדינה ומכבדת לעבוד על רגש, התנהגות, תקשורת והתפתחות.
+          אצל אסף, כל מפגש מותאם אישית – לילדים, למבוגרים ולמשפחות.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn">לתיאום שיחת היכרות</a>
+          <a href="#about" class="btn btn-outline">לעוד על הטיפול</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="paw">🐾</div>
+        <h3 style="color: var(--green-dark); margin-top: 12px;">אסף – טיפול באמצעות בעלי חיים</h3>
+        <p>מפגש ראשון ללא התחייבות · בבית הטיפול או בהגעה לשטח</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- על הטיפול -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">מה זה טיפול באמצעות בעלי חיים?</h2>
+      <p class="section-sub">
+        הנוכחות של בעל חיים מפחיתה לחץ, פותחת דלתות לתקשורת ומעודדת הרגשה של ביטחון.
+        הטיפול משלב את הקשר עם החיה ואת העבודה המקצועית שמובילה לשינוי.
+      </p>
+      <div class="about-grid">
+        <div class="card">
+          <div class="icon">💚</div>
+          <h3>הפחתת חרדה ומתח</h3>
+          <p>קשר עם חיה רגועה מוריד את רמת הלחץ ומאפשר להרגיש בנוח גם בנושאים קשים.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🗣️</div>
+          <h3>קידום תקשורת</h3>
+          <p>החיה מזמינה לדבר, לשחק ולהביע רגשות – בצורה טבעית וללא לחץ.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌱</div>
+          <h3>בניית ביטחון עצמי</h3>
+          <p>אחריות, הצלחה קטנה והצלחה גדולה – כל מפגש בונה תחושת מסוגלות ואמון.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- למי זה מתאים -->
+  <section id="audience" class="audience">
+    <div class="container">
+      <h2 class="section-title">למי זה מתאים?</h2>
+      <p class="section-sub">הטיפול מותאם לגיל, לצרכים ולקצב של כל מטופל.</p>
+      <ul class="audience-list">
+        <li>ילדים עם קשיים רגשיים או התנהגותיים</li>
+        <li>ילדים ונוער עם אתגרים חברתיים או תקשורתיים</li>
+        <li>אנשים עם חרדה, דיכאון או טראומה</li>
+        <li>אנשים עם מוגבלויות או צרכים מיוחדים</li>
+        <li>קשישים הזקוקים לחברה ולגירוי</li>
+        <li>משפחות שרוצות לחזק את הקשר ביניהן</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- איך זה עובד -->
+  <section id="process">
+    <div class="container">
+      <h2 class="section-title">איך זה עובד?</h2>
+      <p class="section-sub">תהליך פשוט, שקוף ומותאם אישית.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>שיחת היכרות</h3>
+          <p>שיחה קצרה להכרת הצרכים, המטרות והשאלות שלכם.</p>
+        </div>
+        <div class="step">
+          <h3>תכנון אישי</h3>
+          <p>בניית תוכנית טיפול עם יעדים ברורים והתאמה לחיה המתאימה.</p>
+        </div>
+        <div class="step">
+          <h3>מפגשים שוטפים</h3>
+          <p>מפגשים קבועים, שמשלבים עבודה טיפולית עם קשר טבעי עם החיה.</p>
+        </div>
+        <div class="step">
+          <h3>מעקב והתקדמות</h3>
+          <p>בדיקה שוטפת של ההתקדמות והתאמת הטיפול לאורך הדרך.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- אודות -->
+  <section class="about-me">
+    <div class="container about-me-inner">
+      <div class="avatar">🐶</div>
+      <div>
+        <h2 class="section-title" style="text-align: right;">שלום, אני אסף</h2>
+        <p>
+          אני מטפל/ת המלווה/ת מטופלים באמצעות בעלי חיים. [כאן יש להוסיף: רקע מקצועי, הכשרה, שנות ניסיון ותחומי התמחות].
+        </p>
+        <p>
+          הגישה שלי מבוססת על סבלנות, כבוד לכל אדם ועבודה משותפת עם החיות שלנו, שנבחרות ומטופלות בקפידה.
+        </p>
+        <p>
+          [כאן ניתן להוסיף משפט אישי קצר על מה שמניע אותך בעבודה.]
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- המלצות -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">מה אומרים המטופלים</h2>
+      <p class="section-sub">[להחליף בהמלצות אמיתיות, בהסכמת הממליצים.]</p>
+      <div class="testimonials-grid">
+        <div class="quote">
+          <p>"[ציטוט של הורה לילד שעבר טיפול]"</p>
+          <strong>– [שם פרטי], הורה</strong>
+        </div>
+        <div class="quote">
+          <p>"[ציטוט של מטופל מבוגר]"</p>
+          <strong>– [שם פרטי], מטופל</strong>
+        </div>
+        <div class="quote">
+          <p>"[ציטוט של משפחה]"</p>
+          <strong>– [שם פרטי], משפחה</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- שאלות נפוצות -->
+  <section id="faq" style="background: var(--sand);">
+    <div class="container">
+      <h2 class="section-title">שאלות נפוצות</h2>
+      <p class="section-sub">&nbsp;</p>
+      <div class="faq">
+        <details>
+          <summary>האם הטיפול מתאים גם למי שמפחד מכלבים או מחיות אחרות?</summary>
+          <p>בהחלט. הטיפול מתחיל בהדרגה, בקצב שנוח למטופל, ולעיתים הוא כולל גם עבודה ללא מגע עם החיה.</p>
+        </details>
+        <details>
+          <summary>האם צריך ידע קודם בטיפול בחיות?</summary>
+          <p>לא. הכול מוסבר תוך כדי, והחיות מלוות בהתאם למצב המטופל.</p>
+        </details>
+        <details>
+          <summary>כמה מפגשים צריך?</summary>
+          <p>זה תלוי במטרות. בשיחת ההיכרות נקבע יחד תוכנית מתאימה ומספר המפגשים המומלץ.</p>
+        </details>
+        <details>
+          <summary>האם הטיפול מוכר או מממן?</summary>
+          <p>[להוסיף פרטים על הכרה מקצועית, ביטוחים או גורמים מממנים, אם רלוונטי.]</p>
+        </details>
+        <details>
+          <summary>איפה מתקיימים המפגשים?</summary>
+          <p>[להוסיף כתובת / אזור פעילות, והאם יש מפגשים בבית המטופל.]</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- יצירת קשר -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 class="section-title">בואו נדבר</h2>
+      <p class="section-sub">השאירו פרטים ונחזור אליכם בהקדם לתיאום שיחת היכרות ללא תשלום.</p>
+      <div class="contact-box">
+        <div class="contact-info">
+          <h3>פרטי התקשרות</h3>
+          <p class="label">טלפון</p>
+          <p>[מספר טלפון]</p>
+          <p class="label">אימייל</p>
+          <p>[כתובת אימייל]</p>
+          <p class="label">אזור פעילות</p>
+          <p>[עיר / אזור]</p>
+          <p class="label">שעות פעילות</p>
+          <p>[ימים ושעות]</p>
+        </div>
+        <form onsubmit="event.preventDefault(); this.innerHTML='<p style=&quot;text-align:center;padding:24px&quot;>תודה! פנייתך נשלחה, נחזור אליך בקרוב 🐾</p>';">
+          <div>
+            <label for="name">שם מלא</label>
+            <input id="name" type="text" required placeholder="השם שלכם">
+          </div>
+          <div>
+            <label for="phone">טלפון</label>
+            <input id="phone" type="tel" required placeholder="05X-XXXXXXX">
+          </div>
+          <div>
+            <label for="topic">במה נוכל לעזור?</label>
+            <select id="topic">
+              <option>ילד / נוער</option>
+              <option>מבוגר</option>
+              <option>משפחה / זוגיות</option>
+              <option>קשיש</option>
+              <option>אחר</option>
+            </select>
+          </div>
+          <div>
+            <label for="msg">הודעה (אופציונלי)</label>
+            <textarea id="msg" placeholder="ספרו לנו בקצרה על מה תרצו לעבוד"></textarea>
+          </div>
+          <button type="submit" class="btn">שליחה</button>
+          <p class="form-note">הפרטים שלכם נשמרים בסודיות ומשמשים רק ליצירת קשר.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> אסף – טיפול באמצעות בעלי חיים. כל הזכויות שמורות.</p>
+    <p style="margin-top: 6px;"><a href="#top">חזרה למעלה ↑</a></p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
